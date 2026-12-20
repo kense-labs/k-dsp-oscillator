@@ -1,6 +1,6 @@
 # k-dsp-oscillator
 
-K1573 · 波形振荡器 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1573 · 波形振荡器 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 纯 K 相位累加波形振荡器，支持方波/锯齿波/三角波并严格执行奈奎斯特频率上限(0 < freq < sr/2)。
 
@@ -11,7 +11,7 @@ K1573 · 波形振荡器 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import dsp_oscillator;`：
 
 ```sh
-k add kense-labs/k-dsp-oscillator --version "^0.1.0"
+k add kense-labs/k-dsp-oscillator --version "^0.1.1"
 k lock
 k audit
 ```
