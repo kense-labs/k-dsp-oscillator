@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K 相位累加波形振荡器，支持方波/锯齿波/三角波并严格执行奈奎斯特频率上限(0 < freq < sr/2)。",
+  "domain": "波形类型(0..3)、振荡频率(跨奈奎斯特)与相位步进共 24 组振荡器验证。",
+  "mutant": [
+    "    if req.freq_hz <= 0 || req.freq_hz * 2 >= req.sample_rate {",
+    "    if req.freq_hz <= 0 || req.freq_hz >= req.sample_rate {"
+  ]
+}
