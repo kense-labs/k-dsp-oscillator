@@ -1,7 +1,7 @@
 namespace dsp_oscillator;
 
 import std;
-import .internal.core;
+import .internal.dsp_oscillator_core;
 
 struct OscSpec {
     waveform:    i64 = 0,
@@ -39,7 +39,7 @@ fn generate(req: OscSpec&) -> OscSample {
     if req.phase_milli < 0 || req.phase_milli >= 1000 || req.amplitude < 0 {
         return OscSample { ok: false, rc: 3, .. };
     }
-    let s = core::eval_wave(req.waveform, req.phase_milli, req.amplitude);
+    let s = dsp_oscillator_core::eval_wave(req.waveform, req.phase_milli, req.amplitude);
     let step = (req.freq_hz * 1000) / req.sample_rate;
     let np = (req.phase_milli + step) % 1000;
     return OscSample { ok: true, rc: 0, sample: s, next_phase_milli: np };

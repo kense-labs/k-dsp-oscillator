@@ -1,4 +1,4 @@
-namespace core;
+namespace dsp_oscillator_core;
 
 import std;
 
