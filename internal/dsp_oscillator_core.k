@@ -2,7 +2,7 @@ namespace dsp_oscillator_core;
 
 import std;
 
-fn eval_wave(wave: i64, phase_milli: i64, amp: i64) -> i64 {
+inline fn eval_wave(wave: i64, phase_milli: i64, amp: i64) -> i64 {
     if wave == 0 {
         return if phase_milli < 500 { amp } else { -amp };
     }

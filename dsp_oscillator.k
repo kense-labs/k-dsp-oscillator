@@ -18,7 +18,7 @@ struct OscSample {
     next_phase_milli: i64  = 0,
 }
 
-fn oscillator_diagnostic(rc: i64) -> const u8[:] {
+inline fn oscillator_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unsupported_waveform"; }
     if rc == 2 { return "invalid_sample_rate_or_nyquist"; }
@@ -26,7 +26,7 @@ fn oscillator_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn generate(req: OscSpec&) -> OscSample {
+inline fn generate(req: OscSpec&) -> OscSample {
     if req.waveform < 0 || req.waveform > 2 {
         return OscSample { ok: false, rc: 1, .. };
     }
